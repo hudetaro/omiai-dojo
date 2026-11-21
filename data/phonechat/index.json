@@ -1,0 +1,68 @@
+{
+ "first_line_1": {
+  "contactName": "あやか",
+  "avatarColor": "#f2a7b5",
+  "contactAvatar": "assets/ui/ayaka_icon.png",
+  "inputPlaceholder": "メッセージを入力",
+  "messages": [
+   {
+    "date": "交際成立の日"
+   },
+   {
+    "from": "me",
+    "text": "今日はありがとうございました！角煮の話、楽しかったです。鎌倉、よかったら一緒に行きませんか？",
+    "time": "20:31",
+    "read": true
+   },
+   {
+    "from": "them",
+    "text": "ありがとうございます！ぜひ行きたいです😊 来週の土曜はいかがですか？",
+    "time": "21:02"
+   }
+  ]
+ },
+ "first_line_2": {
+  "contactName": "あやか",
+  "avatarColor": "#f2a7b5",
+  "contactAvatar": "assets/ui/ayaka_icon.png",
+  "inputPlaceholder": "メッセージを入力",
+  "messages": [
+   {
+    "date": "交際成立の日"
+   },
+   {
+    "from": "me",
+    "text": "よろしくお願いします。",
+    "time": "20:31",
+    "read": true
+   },
+   {
+    "from": "them",
+    "text": "よろしくお願いします。",
+    "time": "21:02"
+   }
+  ]
+ },
+ "first_line_3": {
+  "contactName": "あやか",
+  "avatarColor": "#f2a7b5",
+  "contactAvatar": "assets/ui/ayaka_icon.png",
+  "inputPlaceholder": "メッセージを入力",
+  "messages": [
+   {
+    "date": "交際成立の日"
+   },
+   {
+    "from": "me",
+    "text": "（自己紹介と結婚観の長文）\n\nはじめまして、改めまして○○です。私は△△県生まれで、大学では……（以下、20行）",
+    "time": "20:31",
+    "read": true
+   },
+   {
+    "from": "them",
+    "text": "丁寧にありがとうございます…！ゆっくり読みますね。",
+    "time": "21:02"
+   }
+  ]
+ }
+}

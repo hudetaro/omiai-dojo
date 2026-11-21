@@ -1,0 +1,7 @@
+{
+  "_note": "音量配分の上書き（任意・v5.0）。書いた所だけ既定を上書きする（既定の比率と計算の正本＝game/AGENTS.md「音量配分」・値＝src/services/audioMixDefaults.json）。voiceRefLufs（物差し）と lufs（名前に _-NNLUFS の無い BGM・環境音・喘ぎのループの、測った大きさ＝キーは public からのパス）は npm run audio:measure が測って書く（声がまだ無い作品の物差しは -20）。maleVoices＝男性のキャラ ID（声のファイル assets/audio/voice/<キャラID>/ の置き場所で見分ける・載せると設定画面に「男性の声」の行が出る。例 [\"kenji\"]）。bgmGains＝曲ごとの倍率（キー＝ファイル名から拡張子と _-20LUFS を外した物。例 {\"bgm_title\": 2}）。比率を変える時は mix に状態（none／speech／inner／male）ごとの bgs・aegi・bgm（none は bgmWithAegi も）を書く",
+  "voiceRefLufs": -20,
+  "maleVoices": [],
+  "bgmGains": {},
+  "lufs": {}
+}

@@ -1,0 +1,23 @@
+{
+ "$comment": "回想の定義（作品の回想・CG・エンディング）。unlockAll:true で全部見える（確かめる時だけ）。回想＝DSL のラベルを流す（unlock_reco で解放）・CG＝差分の絵を見る（unlock_cg で解放）・エンディング＝record_ending の id。★空の器の仮のおわり（シナリオの ending_01）は回想に登録しない＝作品のエンディングを作ったら、その最後に {\"cmd\":\"record_ending\",\"id\":\"<ED の id>\"} を置き、endings に { \"id\": \"<ED の id>\", \"title\": \"<ED の名前>\", \"hint\": \"<開け方のヒント・任意>\" } を足す（仮のおわり ending_01 のラベルは消す）。書き方の正本＝game/AGENTS.md「差し替える所の一覧」",
+ "unlockAll": false,
+ "recollections": [],
+ "cgs": [],
+ "endings": [
+  {
+   "id": "ed_seikon",
+   "title": "成婚まっしぐら",
+   "hint": "交際成立してから、最初のLINEまで満点に近い答えで"
+  },
+  {
+   "id": "ed_kousai",
+   "title": "交際スタート",
+   "hint": "交際成立したけれど、点数はまだ伸ばせる"
+  },
+  {
+   "id": "ed_omiokuri",
+   "title": "お見送り",
+   "hint": "お見合いで点数が足りないと…"
+  }
+ ]
+}
