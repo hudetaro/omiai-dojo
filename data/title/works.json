@@ -1,6 +1,0 @@
-{
-  "$comment": "トップの「過去作品」（★v5.0）。3 段（video＝動画作品・cg＝CG集・game＝ゲーム作品）とも空の間は、トップに「過去作品」のボタンが出ない。1 件＝{ \"title\": \"作品の名前\", \"url\": \"https://…（作品のページ）\" か \"cid\": \"d_123456\"（FANZA 同人の作品 ID）, \"image\": \"assets/title/works/<名前>.jpg\"（560×420）, \"badge\": \"前作\"（任意） }。まとめ画像 1 枚から切り出す時は \"cell\": { \"i\": 0, \"cols\": 4, \"rows\": 2 }。書き方の正本＝game/AGENTS.md「トップ画面・起動の導入・回想・設定」（見本の data/title/works.json に例）",
-  "video": [],
-  "cg": [],
-  "game": []
-}
