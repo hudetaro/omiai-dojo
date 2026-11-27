@@ -1,0 +1,9 @@
+{
+  "$schema": "../schemas/project-database.schema.json",
+  "switches": [],
+  "variables": [],
+  "items": [],
+  "actors": [],
+  "skills": [],
+  "enemies": []
+}

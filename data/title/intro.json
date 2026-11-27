@@ -1,0 +1,5 @@
+{
+  "$comment": "起動の導入（★v5.0）＝クリック／タップで開始 → opening（メーカーのオープニング・既定の音量 0.5）→ pv（作品の PV・ask:true＝「見る／スキップ」を聞く）→ トップ。null の段は飛ばす（器は動画なし）。動画を置いたら書く: \"opening\": { \"src\": \"assets/video/title/opening.mp4\", \"volume\": 0.5 }, \"pv\": { \"src\": \"assets/video/title/pv.mp4\", \"volume\": 1, \"ask\": true }。正本＝game/AGENTS.md「トップ画面・起動の導入・回想・設定」",
+  "opening": null,
+  "pv": null
+}

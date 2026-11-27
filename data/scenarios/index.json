@@ -1,0 +1,2843 @@
+{
+ "prologue": [
+  {
+   "cmd": "set_num",
+   "name": "score",
+   "value": 0
+  },
+  {
+   "cmd": "set_num",
+   "name": "heart",
+   "value": 3
+  },
+  {
+   "cmd": "set_num",
+   "name": "q1",
+   "value": 0
+  },
+  {
+   "cmd": "set_num",
+   "name": "q2",
+   "value": 0
+  },
+  {
+   "cmd": "set_num",
+   "name": "q3",
+   "value": 0
+  },
+  {
+   "cmd": "set_num",
+   "name": "q4",
+   "value": 0
+  },
+  {
+   "cmd": "set_num",
+   "name": "q5",
+   "value": 0
+  },
+  {
+   "cmd": "set_num",
+   "name": "q6",
+   "value": 0
+  },
+  {
+   "cmd": "set_num",
+   "name": "q7",
+   "value": 0
+  },
+  {
+   "cmd": "set_num",
+   "name": "q8",
+   "value": 0
+  },
+  {
+   "cmd": "set_num",
+   "name": "q9",
+   "value": 0
+  },
+  {
+   "cmd": "set_num",
+   "name": "q10",
+   "value": 0
+  },
+  {
+   "cmd": "set_num",
+   "name": "q11",
+   "value": 0
+  },
+  {
+   "cmd": "bg",
+   "src": "assets/bg/bg_lounge.jpg"
+  },
+  {
+   "cmd": "bgm",
+   "src": "assets/audio/bgm/bgm_lounge.mp3"
+  },
+  {
+   "cmd": "omiai_char",
+   "key": "fuku_talk"
+  },
+  {
+   "cmd": "text",
+   "text": "ようこそ、お見合い道場へ。結婚相談所のフク先生です。",
+   "name": "フク先生"
+  },
+  {
+   "cmd": "text",
+   "text": "はじめに、あなたのことを教えてください。お見合いのお相手を決めますね。",
+   "name": "フク先生"
+  },
+  {
+   "cmd": "choice",
+   "choices": [
+    {
+     "text": "男性です（お相手は女性）",
+     "commands": [
+      {
+       "cmd": "set_num",
+       "name": "gender",
+       "value": 0
+      },
+      {
+       "cmd": "goto",
+       "label": "prologue_m"
+      }
+     ]
+    },
+    {
+     "text": "女性です（お相手は男性）",
+     "commands": [
+      {
+       "cmd": "set_num",
+       "name": "gender",
+       "value": 1
+      },
+      {
+       "cmd": "goto",
+       "label": "prologue_f"
+      }
+     ]
+    }
+   ]
+  }
+ ],
+ "prologue_m": [
+  {
+   "cmd": "text",
+   "text": "今日のお相手は、34歳のあやかさん。ホテルのラウンジで、1時間のお見合いです。",
+   "name": "フク先生"
+  },
+  {
+   "cmd": "text",
+   "text": "あなたの答え方しだいで、あやかさんの好感度が上がったり下がったりします。上の{ht}に注目してくださいね。",
+   "name": "フク先生"
+  },
+  {
+   "cmd": "omiai_char",
+   "key": "fuku_happy"
+  },
+  {
+   "cmd": "text",
+   "text": "それでは、いってらっしゃい！",
+   "name": "フク先生"
+  },
+  {
+   "cmd": "omiai_char",
+   "key": null
+  },
+  {
+   "cmd": "omiai_hud",
+   "show": true
+  },
+  {
+   "cmd": "goto",
+   "label": "omiai_main"
+  }
+ ],
+ "omiai_main": [
+  {
+   "cmd": "omiai_banner",
+   "text": "第一幕　第一印象"
+  },
+  {
+   "cmd": "text",
+   "text": "待ち合わせの時間ちょうどに、お相手のあやかさん（34歳）がやってきた。"
+  },
+  {
+   "cmd": "omiai_char",
+   "key": "ayaka_normal"
+  },
+  {
+   "cmd": "text",
+   "text": "はじめまして……あやかです。",
+   "name": "あやか"
+  },
+  {
+   "cmd": "choice",
+   "choices": [
+    {
+     "text": "座ったまま「あ、どうも」と軽く会釈",
+     "commands": [
+      {
+       "cmd": "set_num",
+       "name": "q1",
+       "value": 2
+      },
+      {
+       "cmd": "add_num",
+       "name": "score",
+       "value": 0
+      },
+      {
+       "cmd": "omiai_char",
+       "key": "ayaka_awkward"
+      },
+      {
+       "cmd": "omiai_react",
+       "delta": -1
+      },
+      {
+       "cmd": "text",
+       "text": "あ…はい、よろしくお願いします…。",
+       "name": "あやか"
+      }
+     ]
+    },
+    {
+     "text": "「写真よりずっとお綺麗ですね！」",
+     "commands": [
+      {
+       "cmd": "set_num",
+       "name": "q1",
+       "value": 3
+      },
+      {
+       "cmd": "add_num",
+       "name": "score",
+       "value": 1
+      },
+      {
+       "cmd": "omiai_char",
+       "key": "ayaka_surprised"
+      },
+      {
+       "cmd": "omiai_react",
+       "delta": 0
+      },
+      {
+       "cmd": "text",
+       "text": "えっ、そ、そうですか…？（写真、そんなにイマイチだったかな…）",
+       "name": "あやか"
+      }
+     ]
+    },
+    {
+     "text": "立ち上がって笑顔で「はじめまして、○○です。今日はよろしくお願いします」",
+     "commands": [
+      {
+       "cmd": "set_num",
+       "name": "q1",
+       "value": 1
+      },
+      {
+       "cmd": "add_num",
+       "name": "score",
+       "value": 2
+      },
+      {
+       "cmd": "omiai_char",
+       "key": "ayaka_smile"
+      },
+      {
+       "cmd": "omiai_react",
+       "delta": 1
+      },
+      {
+       "cmd": "text",
+       "text": "はじめまして、あやかです。こちらこそよろしくお願いします。",
+       "name": "あやか"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "cmd": "omiai_char",
+   "key": "ayaka_normal"
+  },
+  {
+   "cmd": "text",
+   "text": "席について、店員さんがメニューを持ってきた。"
+  },
+  {
+   "cmd": "choice",
+   "choices": [
+    {
+     "text": "メニューを相手に向けて「何にされますか？ケーキもありますよ」",
+     "commands": [
+      {
+       "cmd": "set_num",
+       "name": "q2",
+       "value": 1
+      },
+      {
+       "cmd": "add_num",
+       "name": "score",
+       "value": 2
+      },
+      {
+       "cmd": "omiai_char",
+       "key": "ayaka_smile"
+      },
+      {
+       "cmd": "omiai_react",
+       "delta": 1
+      },
+      {
+       "cmd": "text",
+       "text": "ありがとうございます。じゃあ紅茶にしようかな。",
+       "name": "あやか"
+      }
+     ]
+    },
+    {
+     "text": "自分の分を決めて「すみません、ブレンドひとつ」と先に注文",
+     "commands": [
+      {
+       "cmd": "set_num",
+       "name": "q2",
+       "value": 2
+      },
+      {
+       "cmd": "add_num",
+       "name": "score",
+       "value": 0
+      },
+      {
+       "cmd": "omiai_char",
+       "key": "ayaka_awkward"
+      },
+      {
+       "cmd": "omiai_react",
+       "delta": -1
+      },
+      {
+       "cmd": "text",
+       "text": "あ…えっと、じゃあ私も…。",
+       "name": "あやか"
+      }
+     ]
+    },
+    {
+     "text": "「僕はコーヒーで。同じでいいですか？」",
+     "commands": [
+      {
+       "cmd": "set_num",
+       "name": "q2",
+       "value": 3
+      },
+      {
+       "cmd": "add_num",
+       "name": "score",
+       "value": 1
+      },
+      {
+       "cmd": "omiai_char",
+       "key": "ayaka_normal"
+      },
+      {
+       "cmd": "omiai_react",
+       "delta": 0
+      },
+      {
+       "cmd": "text",
+       "text": "あ、はい…大丈夫です。",
+       "name": "あやか"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "cmd": "omiai_banner",
+   "text": "第二幕　会話"
+  },
+  {
+   "cmd": "omiai_char",
+   "key": "ayaka_normal"
+  },
+  {
+   "cmd": "text",
+   "text": "休みの日は、料理をしていることが多いです。",
+   "name": "あやか"
+  },
+  {
+   "cmd": "choice",
+   "choices": [
+    {
+     "text": "「いいですね！最近作ったもので一番おいしかったのは何ですか？」",
+     "commands": [
+      {
+       "cmd": "set_num",
+       "name": "q3",
+       "value": 1
+      },
+      {
+       "cmd": "add_num",
+       "name": "score",
+       "value": 2
+      },
+      {
+       "cmd": "omiai_char",
+       "key": "ayaka_smile"
+      },
+      {
+       "cmd": "omiai_react",
+       "delta": 1
+      },
+      {
+       "cmd": "text",
+       "text": "この前、初めて角煮を作ったんです！3時間煮込んで…",
+       "name": "あやか"
+      }
+     ]
+    },
+    {
+     "text": "「料理ができる女性っていいですね、家庭的で」",
+     "commands": [
+      {
+       "cmd": "set_num",
+       "name": "q3",
+       "value": 3
+      },
+      {
+       "cmd": "add_num",
+       "name": "score",
+       "value": 1
+      },
+      {
+       "cmd": "omiai_char",
+       "key": "ayaka_awkward"
+      },
+      {
+       "cmd": "omiai_react",
+       "delta": 0
+      },
+      {
+       "cmd": "text",
+       "text": "あ、はい…（家事要員として見られてる…？）",
+       "name": "あやか"
+      }
+     ]
+    },
+    {
+     "text": "「へえ。僕は休日は釣りですね。この前は朝4時に出て…」",
+     "commands": [
+      {
+       "cmd": "set_num",
+       "name": "q3",
+       "value": 2
+      },
+      {
+       "cmd": "add_num",
+       "name": "score",
+       "value": 0
+      },
+      {
+       "cmd": "omiai_char",
+       "key": "ayaka_awkward"
+      },
+      {
+       "cmd": "omiai_react",
+       "delta": -1
+      },
+      {
+       "cmd": "text",
+       "text": "（料理の話、もう終わり…？）そうなんですね…。",
+       "name": "あやか"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "cmd": "omiai_char",
+   "key": "ayaka_normal"
+  },
+  {
+   "cmd": "text",
+   "text": "話がひと段落して、ふっと沈黙が流れた…。"
+  },
+  {
+   "cmd": "choice",
+   "choices": [
+    {
+     "text": "あわてて「ご出身は？ご兄弟は？趣味は？」と次々に質問",
+     "commands": [
+      {
+       "cmd": "set_num",
+       "name": "q4",
+       "value": 2
+      },
+      {
+       "cmd": "add_num",
+       "name": "score",
+       "value": 1
+      },
+      {
+       "cmd": "omiai_char",
+       "key": "ayaka_surprised"
+      },
+      {
+       "cmd": "omiai_react",
+       "delta": 0
+      },
+      {
+       "cmd": "text",
+       "text": "えっと、出身は埼玉で、兄弟は…（面接みたい…）",
+       "name": "あやか"
+      }
+     ]
+    },
+    {
+     "text": "「さっきの料理の話、ほかに得意なものってあるんですか？」",
+     "commands": [
+      {
+       "cmd": "set_num",
+       "name": "q4",
+       "value": 1
+      },
+      {
+       "cmd": "add_num",
+       "name": "score",
+       "value": 2
+      },
+      {
+       "cmd": "omiai_char",
+       "key": "ayaka_smile"
+      },
+      {
+       "cmd": "omiai_react",
+       "delta": 1
+      },
+      {
+       "cmd": "text",
+       "text": "得意…うーん、オムライスはよく褒められます（笑）",
+       "name": "あやか"
+      }
+     ]
+    },
+    {
+     "text": "なんとなくスマホで時間を確認する",
+     "commands": [
+      {
+       "cmd": "set_num",
+       "name": "q4",
+       "value": 3
+      },
+      {
+       "cmd": "add_num",
+       "name": "score",
+       "value": 0
+      },
+      {
+       "cmd": "omiai_char",
+       "key": "ayaka_awkward"
+      },
+      {
+       "cmd": "omiai_react",
+       "delta": -1
+      },
+      {
+       "cmd": "text",
+       "text": "……（つまらなかったかな…）",
+       "name": "あやか"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "cmd": "omiai_char",
+   "key": "ayaka_normal"
+  },
+  {
+   "cmd": "text",
+   "text": "お仕事はお忙しいんですか？",
+   "name": "あやか"
+  },
+  {
+   "cmd": "choice",
+   "choices": [
+    {
+     "text": "「残業ばっかりで最悪ですよ。上司がほんとに…」",
+     "commands": [
+      {
+       "cmd": "set_num",
+       "name": "q5",
+       "value": 2
+      },
+      {
+       "cmd": "add_num",
+       "name": "score",
+       "value": 0
+      },
+      {
+       "cmd": "omiai_char",
+       "key": "ayaka_awkward"
+      },
+      {
+       "cmd": "omiai_react",
+       "delta": -1
+      },
+      {
+       "cmd": "text",
+       "text": "た、大変ですね…（愚痴っぽい人かも…）",
+       "name": "あやか"
+      }
+     ]
+    },
+    {
+     "text": "「繁忙期は遅くなりますが、普段は19時には帰れてます。あやかさんは？」",
+     "commands": [
+      {
+       "cmd": "set_num",
+       "name": "q5",
+       "value": 1
+      },
+      {
+       "cmd": "add_num",
+       "name": "score",
+       "value": 2
+      },
+      {
+       "cmd": "omiai_char",
+       "key": "ayaka_smile"
+      },
+      {
+       "cmd": "omiai_react",
+       "delta": 1
+      },
+      {
+       "cmd": "text",
+       "text": "私も同じくらいです！平日の夜にジムに行ったりしてて…",
+       "name": "あやか"
+      }
+     ]
+    },
+    {
+     "text": "「忙しいですけど、年収は○○万あるので安心してください」",
+     "commands": [
+      {
+       "cmd": "set_num",
+       "name": "q5",
+       "value": 3
+      },
+      {
+       "cmd": "add_num",
+       "name": "score",
+       "value": 1
+      },
+      {
+       "cmd": "omiai_char",
+       "key": "ayaka_surprised"
+      },
+      {
+       "cmd": "omiai_react",
+       "delta": 0
+      },
+      {
+       "cmd": "text",
+       "text": "えっ…あ、はい…（聞いてないのに…）",
+       "name": "あやか"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "cmd": "omiai_char",
+   "key": "ayaka_normal"
+  },
+  {
+   "cmd": "text",
+   "text": "今度はあなたから質問してみよう。"
+  },
+  {
+   "cmd": "choice",
+   "choices": [
+    {
+     "text": "「どうして今まで結婚しなかったんですか？」",
+     "commands": [
+      {
+       "cmd": "set_num",
+       "name": "q6",
+       "value": 2
+      },
+      {
+       "cmd": "add_num",
+       "name": "score",
+       "value": 0
+      },
+      {
+       "cmd": "omiai_char",
+       "key": "ayaka_awkward"
+      },
+      {
+       "cmd": "omiai_react",
+       "delta": -1
+      },
+      {
+       "cmd": "text",
+       "text": "……ご縁がなくて、ですかね…。",
+       "name": "あやか"
+      }
+     ]
+    },
+    {
+     "text": "「休みの日に、行ってみたい場所ってありますか？」",
+     "commands": [
+      {
+       "cmd": "set_num",
+       "name": "q6",
+       "value": 1
+      },
+      {
+       "cmd": "add_num",
+       "name": "score",
+       "value": 2
+      },
+      {
+       "cmd": "omiai_char",
+       "key": "ayaka_smile"
+      },
+      {
+       "cmd": "omiai_react",
+       "delta": 1
+      },
+      {
+       "cmd": "text",
+       "text": "鎌倉に行きたいんです！食べ歩きがしたくて。",
+       "name": "あやか"
+      }
+     ]
+    },
+    {
+     "text": "「結婚したら共働きと専業主婦、どっちがいいですか？」",
+     "commands": [
+      {
+       "cmd": "set_num",
+       "name": "q6",
+       "value": 3
+      },
+      {
+       "cmd": "add_num",
+       "name": "score",
+       "value": 1
+      },
+      {
+       "cmd": "omiai_char",
+       "key": "ayaka_surprised"
+      },
+      {
+       "cmd": "omiai_react",
+       "delta": 0
+      },
+      {
+       "cmd": "text",
+       "text": "えっと…まだそこまでは考えてなくて…。",
+       "name": "あやか"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "cmd": "omiai_char",
+   "key": "ayaka_normal"
+  },
+  {
+   "cmd": "text",
+   "text": "この前、電車で寝過ごして終点まで行っちゃって（笑）",
+   "name": "あやか"
+  },
+  {
+   "cmd": "choice",
+   "choices": [
+    {
+     "text": "「わかります！僕も一回、気づいたら知らない駅でした（笑）」",
+     "commands": [
+      {
+       "cmd": "set_num",
+       "name": "q7",
+       "value": 1
+      },
+      {
+       "cmd": "add_num",
+       "name": "score",
+       "value": 2
+      },
+      {
+       "cmd": "omiai_char",
+       "key": "ayaka_smile"
+      },
+      {
+       "cmd": "omiai_react",
+       "delta": 1
+      },
+      {
+       "cmd": "text",
+       "text": "ですよね！一緒だ〜（笑）",
+       "name": "あやか"
+      }
+     ]
+    },
+    {
+     "text": "「それは危ないですよ。アラームかけた方がいいです」",
+     "commands": [
+      {
+       "cmd": "set_num",
+       "name": "q7",
+       "value": 2
+      },
+      {
+       "cmd": "add_num",
+       "name": "score",
+       "value": 0
+      },
+      {
+       "cmd": "omiai_char",
+       "key": "ayaka_awkward"
+      },
+      {
+       "cmd": "omiai_react",
+       "delta": -1
+      },
+      {
+       "cmd": "text",
+       "text": "あ…そうですよね…。",
+       "name": "あやか"
+      }
+     ]
+    },
+    {
+     "text": "「へえ、そうなんですね」",
+     "commands": [
+      {
+       "cmd": "set_num",
+       "name": "q7",
+       "value": 3
+      },
+      {
+       "cmd": "add_num",
+       "name": "score",
+       "value": 1
+      },
+      {
+       "cmd": "omiai_char",
+       "key": "ayaka_normal"
+      },
+      {
+       "cmd": "omiai_react",
+       "delta": 0
+      },
+      {
+       "cmd": "text",
+       "text": "……はい（笑）",
+       "name": "あやか"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "cmd": "omiai_banner",
+   "text": "第三幕　締めくくり"
+  },
+  {
+   "cmd": "omiai_char",
+   "key": "ayaka_normal"
+  },
+  {
+   "cmd": "text",
+   "text": "楽しく話して、気づけば1時間がたっていた。"
+  },
+  {
+   "cmd": "choice",
+   "choices": [
+    {
+     "text": "盛り上がっているので、そのまま2時間話し続ける",
+     "commands": [
+      {
+       "cmd": "set_num",
+       "name": "q8",
+       "value": 2
+      },
+      {
+       "cmd": "add_num",
+       "name": "score",
+       "value": 0
+      },
+      {
+       "cmd": "omiai_char",
+       "key": "ayaka_awkward"
+      },
+      {
+       "cmd": "omiai_react",
+       "delta": -1
+      },
+      {
+       "cmd": "text",
+       "text": "（そろそろ帰りたいんだけどな…）",
+       "name": "あやか"
+      }
+     ]
+    },
+    {
+     "text": "「楽しくて、あっという間でした。そろそろお時間ですね」",
+     "commands": [
+      {
+       "cmd": "set_num",
+       "name": "q8",
+       "value": 1
+      },
+      {
+       "cmd": "add_num",
+       "name": "score",
+       "value": 2
+      },
+      {
+       "cmd": "omiai_char",
+       "key": "ayaka_smile"
+      },
+      {
+       "cmd": "omiai_react",
+       "delta": 1
+      },
+      {
+       "cmd": "text",
+       "text": "本当ですね、あっという間でした！",
+       "name": "あやか"
+      }
+     ]
+    },
+    {
+     "text": "「この後、よかったらご飯でもどうですか？」",
+     "commands": [
+      {
+       "cmd": "set_num",
+       "name": "q8",
+       "value": 3
+      },
+      {
+       "cmd": "add_num",
+       "name": "score",
+       "value": 0
+      },
+      {
+       "cmd": "omiai_char",
+       "key": "ayaka_surprised"
+      },
+      {
+       "cmd": "omiai_react",
+       "delta": -1
+      },
+      {
+       "cmd": "text",
+       "text": "え、えっと…今日はこのあと予定があって…。",
+       "name": "あやか"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "cmd": "omiai_char",
+   "key": "ayaka_normal"
+  },
+  {
+   "cmd": "text",
+   "text": "お会計の伝票がテーブルに置かれている。"
+  },
+  {
+   "cmd": "choice",
+   "choices": [
+    {
+     "text": "さっと伝票を取って、席でスマートに支払う",
+     "commands": [
+      {
+       "cmd": "set_num",
+       "name": "q9",
+       "value": 1
+      },
+      {
+       "cmd": "add_num",
+       "name": "score",
+       "value": 2
+      },
+      {
+       "cmd": "omiai_char",
+       "key": "ayaka_smile"
+      },
+      {
+       "cmd": "omiai_react",
+       "delta": 1
+      },
+      {
+       "cmd": "text",
+       "text": "ごちそうさまです。ありがとうございます！",
+       "name": "あやか"
+      }
+     ]
+    },
+    {
+     "text": "「割り勘でいいですか？」",
+     "commands": [
+      {
+       "cmd": "set_num",
+       "name": "q9",
+       "value": 2
+      },
+      {
+       "cmd": "add_num",
+       "name": "score",
+       "value": 0
+      },
+      {
+       "cmd": "omiai_char",
+       "key": "ayaka_awkward"
+      },
+      {
+       "cmd": "omiai_react",
+       "delta": -1
+      },
+      {
+       "cmd": "text",
+       "text": "あ…はい、もちろんです…。",
+       "name": "あやか"
+      }
+     ]
+    },
+    {
+     "text": "「ここは僕が。全部で2,400円ですね」と金額を言いながら払う",
+     "commands": [
+      {
+       "cmd": "set_num",
+       "name": "q9",
+       "value": 3
+      },
+      {
+       "cmd": "add_num",
+       "name": "score",
+       "value": 1
+      },
+      {
+       "cmd": "omiai_char",
+       "key": "ayaka_normal"
+      },
+      {
+       "cmd": "omiai_react",
+       "delta": 0
+      },
+      {
+       "cmd": "text",
+       "text": "あ、ありがとうございます…。",
+       "name": "あやか"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "cmd": "omiai_char",
+   "key": "ayaka_normal"
+  },
+  {
+   "cmd": "text",
+   "text": "ラウンジの出口。いよいよお別れの時間。"
+  },
+  {
+   "cmd": "choice",
+   "choices": [
+    {
+     "text": "「今日はありがとうございました。またお話ししたいです」と笑顔で一礼",
+     "commands": [
+      {
+       "cmd": "set_num",
+       "name": "q10",
+       "value": 1
+      },
+      {
+       "cmd": "add_num",
+       "name": "score",
+       "value": 2
+      },
+      {
+       "cmd": "omiai_char",
+       "key": "ayaka_smile"
+      },
+      {
+       "cmd": "omiai_react",
+       "delta": 1
+      },
+      {
+       "cmd": "text",
+       "text": "こちらこそ、楽しかったです！ありがとうございました。",
+       "name": "あやか"
+      }
+     ]
+    },
+    {
+     "text": "「LINE、教えてもらえますか？」",
+     "commands": [
+      {
+       "cmd": "set_num",
+       "name": "q10",
+       "value": 2
+      },
+      {
+       "cmd": "add_num",
+       "name": "score",
+       "value": 0
+      },
+      {
+       "cmd": "omiai_char",
+       "key": "ayaka_surprised"
+      },
+      {
+       "cmd": "omiai_react",
+       "delta": -1
+      },
+      {
+       "cmd": "text",
+       "text": "あ…それは、相談所を通して…ですよね…？",
+       "name": "あやか"
+      }
+     ]
+    },
+    {
+     "text": "軽く会釈して、そのまま帰る",
+     "commands": [
+      {
+       "cmd": "set_num",
+       "name": "q10",
+       "value": 3
+      },
+      {
+       "cmd": "add_num",
+       "name": "score",
+       "value": 1
+      },
+      {
+       "cmd": "omiai_char",
+       "key": "ayaka_normal"
+      },
+      {
+       "cmd": "omiai_react",
+       "delta": 0
+      },
+      {
+       "cmd": "text",
+       "text": "（楽しかったのか、わからないな…）",
+       "name": "あやか"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "cmd": "omiai_char",
+   "key": null
+  },
+  {
+   "cmd": "omiai_hud",
+   "show": false
+  },
+  {
+   "cmd": "text",
+   "text": "――こうして、1時間のお見合いが終わった。"
+  },
+  {
+   "cmd": "omiai_char",
+   "key": "fuku_normal"
+  },
+  {
+   "cmd": "text",
+   "text": "おつかれさまでした。さて、あやかさんのお返事は……。",
+   "name": "フク先生"
+  },
+  {
+   "cmd": "omiai_banner",
+   "text": "お返事は……",
+   "ms": 1800
+  },
+  {
+   "cmd": "if_num",
+   "name": "score",
+   "op": "gte",
+   "value": 13,
+   "goto": "omiai_kousai"
+  },
+  {
+   "cmd": "goto",
+   "label": "ed_omiokuri"
+  }
+ ],
+ "omiai_kousai": [
+  {
+   "cmd": "omiai_char",
+   "key": "fuku_happy"
+  },
+  {
+   "cmd": "se",
+   "src": "assets/audio/se/se_ding.wav"
+  },
+  {
+   "cmd": "flash",
+   "color": "#fff2c0"
+  },
+  {
+   "cmd": "omiai_banner",
+   "text": "交際成立！",
+   "ms": 1600
+  },
+  {
+   "cmd": "text",
+   "text": "おめでとうございます！あやかさんからも「交際希望」のお返事です。",
+   "name": "フク先生"
+  },
+  {
+   "cmd": "text",
+   "text": "相談所では、交際が成立して初めて連絡先を交換できます。",
+   "name": "フク先生"
+  },
+  {
+   "cmd": "text",
+   "text": "さあ、最初のLINE。なんて送りますか？",
+   "name": "フク先生"
+  },
+  {
+   "cmd": "omiai_char",
+   "key": null
+  },
+  {
+   "cmd": "choice",
+   "choices": [
+    {
+     "text": "「今日はありがとうございました！角煮の話、楽しかったです。鎌倉、よかったら一緒に行きませんか？」",
+     "commands": [
+      {
+       "cmd": "set_num",
+       "name": "q11",
+       "value": 1
+      },
+      {
+       "cmd": "add_num",
+       "name": "score",
+       "value": 2
+      },
+      {
+       "cmd": "phone_panel",
+       "op": "open",
+       "id": "first_line_1",
+       "pos": "center-right",
+       "show": 2
+      },
+      {
+       "cmd": "text",
+       "text": "送信した。……返事、来るかな。"
+      },
+      {
+       "cmd": "phone_panel",
+       "op": "msg",
+       "count": 1
+      },
+      {
+       "cmd": "omiai_react",
+       "delta": 1
+      },
+      {
+       "cmd": "text",
+       "text": "あやかさんから返信が来た！"
+      },
+      {
+       "cmd": "phone_panel",
+       "op": "close"
+      }
+     ]
+    },
+    {
+     "text": "「よろしくお願いします。」",
+     "commands": [
+      {
+       "cmd": "set_num",
+       "name": "q11",
+       "value": 2
+      },
+      {
+       "cmd": "add_num",
+       "name": "score",
+       "value": 1
+      },
+      {
+       "cmd": "phone_panel",
+       "op": "open",
+       "id": "first_line_2",
+       "pos": "center-right",
+       "show": 2
+      },
+      {
+       "cmd": "text",
+       "text": "送信した。……返事、来るかな。"
+      },
+      {
+       "cmd": "phone_panel",
+       "op": "msg",
+       "count": 1
+      },
+      {
+       "cmd": "omiai_react",
+       "delta": 0
+      },
+      {
+       "cmd": "text",
+       "text": "あやかさんから返信が来た！"
+      },
+      {
+       "cmd": "phone_panel",
+       "op": "close"
+      }
+     ]
+    },
+    {
+     "text": "自己紹介と結婚観を20行の長文で送る",
+     "commands": [
+      {
+       "cmd": "set_num",
+       "name": "q11",
+       "value": 3
+      },
+      {
+       "cmd": "add_num",
+       "name": "score",
+       "value": 0
+      },
+      {
+       "cmd": "phone_panel",
+       "op": "open",
+       "id": "first_line_3",
+       "pos": "center-right",
+       "show": 2
+      },
+      {
+       "cmd": "text",
+       "text": "送信した。……返事、来るかな。"
+      },
+      {
+       "cmd": "phone_panel",
+       "op": "msg",
+       "count": 1
+      },
+      {
+       "cmd": "omiai_react",
+       "delta": -1
+      },
+      {
+       "cmd": "text",
+       "text": "あやかさんから返信が来た！"
+      },
+      {
+       "cmd": "phone_panel",
+       "op": "close"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "cmd": "omiai_char",
+   "key": "fuku_normal"
+  },
+  {
+   "cmd": "if_num",
+   "name": "score",
+   "op": "gte",
+   "value": 19,
+   "goto": "ed_seikon"
+  },
+  {
+   "cmd": "goto",
+   "label": "ed_kousai"
+  }
+ ],
+ "ed_seikon": [
+  {
+   "cmd": "omiai_char",
+   "key": "fuku_happy"
+  },
+  {
+   "cmd": "text",
+   "text": "――そして3か月後。"
+  },
+  {
+   "cmd": "omiai_char",
+   "key": "ayaka_smile"
+  },
+  {
+   "cmd": "text",
+   "text": "○○さんといると、自然体でいられるんです。これからも、よろしくお願いします。",
+   "name": "あやか"
+  },
+  {
+   "cmd": "omiai_banner",
+   "text": "END「成婚まっしぐら」",
+   "ms": 2200
+  },
+  {
+   "cmd": "record_ending",
+   "id": "ed_seikon"
+  },
+  {
+   "cmd": "goto",
+   "label": "omiai_result"
+  }
+ ],
+ "ed_kousai": [
+  {
+   "cmd": "text",
+   "text": "交際はスタートしました。でも、まだ「ふつう」の印象かもしれません。",
+   "name": "フク先生"
+  },
+  {
+   "cmd": "text",
+   "text": "仮交際では、ほかの人とも並行してお会いしているのがふつうです。ここからが本番ですよ。",
+   "name": "フク先生"
+  },
+  {
+   "cmd": "omiai_banner",
+   "text": "END「交際スタート」",
+   "ms": 2200
+  },
+  {
+   "cmd": "record_ending",
+   "id": "ed_kousai"
+  },
+  {
+   "cmd": "goto",
+   "label": "omiai_result"
+  }
+ ],
+ "ed_omiokuri": [
+  {
+   "cmd": "omiai_char",
+   "key": "fuku_ng"
+  },
+  {
+   "cmd": "se",
+   "src": "assets/audio/se/se_heart_down.wav"
+  },
+  {
+   "cmd": "text",
+   "text": "……残念。今回は「お見送り」でした。",
+   "name": "フク先生"
+  },
+  {
+   "cmd": "text",
+   "text": "でも大丈夫。どこが良くて、どこで損をしたのか、1問ずつ見直せば必ず上手くなります。",
+   "name": "フク先生"
+  },
+  {
+   "cmd": "omiai_banner",
+   "text": "END「お見送り」",
+   "ms": 2200
+  },
+  {
+   "cmd": "record_ending",
+   "id": "ed_omiokuri"
+  },
+  {
+   "cmd": "goto",
+   "label": "omiai_result"
+  }
+ ],
+ "prologue_f": [
+  {
+   "cmd": "text",
+   "text": "今日のお相手は、35歳のはるとさん。ホテルのラウンジで、1時間のお見合いです。",
+   "name": "フク先生"
+  },
+  {
+   "cmd": "text",
+   "text": "あなたの答え方しだいで、はるとさんの好感度が上がったり下がったりします。上の{ht}に注目してくださいね。",
+   "name": "フク先生"
+  },
+  {
+   "cmd": "omiai_char",
+   "key": "fuku_happy"
+  },
+  {
+   "cmd": "text",
+   "text": "それでは、いってらっしゃい！",
+   "name": "フク先生"
+  },
+  {
+   "cmd": "omiai_char",
+   "key": null
+  },
+  {
+   "cmd": "omiai_hud",
+   "show": true
+  },
+  {
+   "cmd": "goto",
+   "label": "omiai_main_f"
+  }
+ ],
+ "omiai_main_f": [
+  {
+   "cmd": "omiai_banner",
+   "text": "第一幕　第一印象"
+  },
+  {
+   "cmd": "text",
+   "text": "待ち合わせのラウンジ。お相手のはるとさん（35歳）が、先に席で待っていた。"
+  },
+  {
+   "cmd": "omiai_char",
+   "key": "haruto_normal"
+  },
+  {
+   "cmd": "text",
+   "text": "はじめまして。はるとです。",
+   "name": "はると"
+  },
+  {
+   "cmd": "choice",
+   "choices": [
+    {
+     "text": "緊張して、目を合わせずに小さく「…どうも」",
+     "commands": [
+      {
+       "cmd": "set_num",
+       "name": "q1",
+       "value": 2
+      },
+      {
+       "cmd": "add_num",
+       "name": "score",
+       "value": 0
+      },
+      {
+       "cmd": "omiai_char",
+       "key": "haruto_awkward"
+      },
+      {
+       "cmd": "omiai_react",
+       "delta": -1
+      },
+      {
+       "cmd": "text",
+       "text": "あ…はい、どうも…。（嫌だったのかな…）",
+       "name": "はると"
+      }
+     ]
+    },
+    {
+     "text": "笑顔で会釈して「はじめまして、○○です。今日はよろしくお願いします」",
+     "commands": [
+      {
+       "cmd": "set_num",
+       "name": "q1",
+       "value": 1
+      },
+      {
+       "cmd": "add_num",
+       "name": "score",
+       "value": 2
+      },
+      {
+       "cmd": "omiai_char",
+       "key": "haruto_smile"
+      },
+      {
+       "cmd": "omiai_react",
+       "delta": 1
+      },
+      {
+       "cmd": "text",
+       "text": "はじめまして、はるとです。こちらこそ、よろしくお願いします。",
+       "name": "はると"
+      }
+     ]
+    },
+    {
+     "text": "「わあ、写真より背が高いんですね！」",
+     "commands": [
+      {
+       "cmd": "set_num",
+       "name": "q1",
+       "value": 3
+      },
+      {
+       "cmd": "add_num",
+       "name": "score",
+       "value": 1
+      },
+      {
+       "cmd": "omiai_char",
+       "key": "haruto_surprised"
+      },
+      {
+       "cmd": "omiai_react",
+       "delta": 0
+      },
+      {
+       "cmd": "text",
+       "text": "え、そうですか？写真、そんなに小さく見えました…？（笑）",
+       "name": "はると"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "cmd": "omiai_char",
+   "key": "haruto_normal"
+  },
+  {
+   "cmd": "text",
+   "text": "何にされますか？ケーキもありますよ。",
+   "name": "はると"
+  },
+  {
+   "cmd": "choice",
+   "choices": [
+    {
+     "text": "「じゃあ、ケーキセットとパフェにしようかな！」",
+     "commands": [
+      {
+       "cmd": "set_num",
+       "name": "q2",
+       "value": 3
+      },
+      {
+       "cmd": "add_num",
+       "name": "score",
+       "value": 1
+      },
+      {
+       "cmd": "omiai_char",
+       "key": "haruto_surprised"
+      },
+      {
+       "cmd": "omiai_react",
+       "delta": 0
+      },
+      {
+       "cmd": "text",
+       "text": "あ、いいですね…！（けっこう食べるんだな…）",
+       "name": "はると"
+      }
+     ]
+    },
+    {
+     "text": "「うーん…どれでもいいです。お任せします」",
+     "commands": [
+      {
+       "cmd": "set_num",
+       "name": "q2",
+       "value": 2
+      },
+      {
+       "cmd": "add_num",
+       "name": "score",
+       "value": 0
+      },
+      {
+       "cmd": "omiai_char",
+       "key": "haruto_awkward"
+      },
+      {
+       "cmd": "omiai_react",
+       "delta": -1
+      },
+      {
+       "cmd": "text",
+       "text": "え、あ…じゃあ、コーヒーでいいですか…？",
+       "name": "はると"
+      }
+     ]
+    },
+    {
+     "text": "「ありがとうございます。じゃあ紅茶にします。はるとさんは何にされますか？」",
+     "commands": [
+      {
+       "cmd": "set_num",
+       "name": "q2",
+       "value": 1
+      },
+      {
+       "cmd": "add_num",
+       "name": "score",
+       "value": 2
+      },
+      {
+       "cmd": "omiai_char",
+       "key": "haruto_smile"
+      },
+      {
+       "cmd": "omiai_react",
+       "delta": 1
+      },
+      {
+       "cmd": "text",
+       "text": "僕はコーヒーにします。紅茶、お好きなんですね。",
+       "name": "はると"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "cmd": "omiai_banner",
+   "text": "第二幕　会話"
+  },
+  {
+   "cmd": "omiai_char",
+   "key": "haruto_normal"
+  },
+  {
+   "cmd": "text",
+   "text": "休みの日は、キャンプに行くことが多いです。",
+   "name": "はると"
+  },
+  {
+   "cmd": "choice",
+   "choices": [
+    {
+     "text": "「いいですね！今まで行った中で、一番よかった場所はどこですか？」",
+     "commands": [
+      {
+       "cmd": "set_num",
+       "name": "q3",
+       "value": 1
+      },
+      {
+       "cmd": "add_num",
+       "name": "score",
+       "value": 2
+      },
+      {
+       "cmd": "omiai_char",
+       "key": "haruto_smile"
+      },
+      {
+       "cmd": "omiai_react",
+       "delta": 1
+      },
+      {
+       "cmd": "text",
+       "text": "長野の湖のそばが最高でした！夜、星がすごくて…",
+       "name": "はると"
+      }
+     ]
+    },
+    {
+     "text": "「すごーい！アウトドアな男性って素敵ですね！」",
+     "commands": [
+      {
+       "cmd": "set_num",
+       "name": "q3",
+       "value": 3
+      },
+      {
+       "cmd": "add_num",
+       "name": "score",
+       "value": 1
+      },
+      {
+       "cmd": "omiai_char",
+       "key": "haruto_normal"
+      },
+      {
+       "cmd": "omiai_react",
+       "delta": 0
+      },
+      {
+       "cmd": "text",
+       "text": "あ、ありがとうございます…（笑）",
+       "name": "はると"
+      }
+     ]
+    },
+    {
+     "text": "「え〜、私は虫が苦手なので、キャンプは無理ですね」",
+     "commands": [
+      {
+       "cmd": "set_num",
+       "name": "q3",
+       "value": 2
+      },
+      {
+       "cmd": "add_num",
+       "name": "score",
+       "value": 0
+      },
+      {
+       "cmd": "omiai_char",
+       "key": "haruto_awkward"
+      },
+      {
+       "cmd": "omiai_react",
+       "delta": -1
+      },
+      {
+       "cmd": "text",
+       "text": "あ…そうなんですね…。（趣味、合わないかな…）",
+       "name": "はると"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "cmd": "omiai_char",
+   "key": "haruto_normal"
+  },
+  {
+   "cmd": "text",
+   "text": "話がひと段落して、ふっと沈黙が流れた…。"
+  },
+  {
+   "cmd": "choice",
+   "choices": [
+    {
+     "text": "あわてて「ご出身は？ご兄弟は？休みの日は？」と次々に質問",
+     "commands": [
+      {
+       "cmd": "set_num",
+       "name": "q4",
+       "value": 2
+      },
+      {
+       "cmd": "add_num",
+       "name": "score",
+       "value": 1
+      },
+      {
+       "cmd": "omiai_char",
+       "key": "haruto_surprised"
+      },
+      {
+       "cmd": "omiai_react",
+       "delta": 0
+      },
+      {
+       "cmd": "text",
+       "text": "えっと、出身は千葉で、兄弟は…（面接みたいだな…）",
+       "name": "はると"
+      }
+     ]
+    },
+    {
+     "text": "「さっきの星の話、写真って撮ったりするんですか？」",
+     "commands": [
+      {
+       "cmd": "set_num",
+       "name": "q4",
+       "value": 1
+      },
+      {
+       "cmd": "add_num",
+       "name": "score",
+       "value": 2
+      },
+      {
+       "cmd": "omiai_char",
+       "key": "haruto_smile"
+      },
+      {
+       "cmd": "omiai_react",
+       "delta": 1
+      },
+      {
+       "cmd": "text",
+       "text": "撮ってます！見ます？これ、去年の夏の…",
+       "name": "はると"
+      }
+     ]
+    },
+    {
+     "text": "なんとなくスマホで時間を確認する",
+     "commands": [
+      {
+       "cmd": "set_num",
+       "name": "q4",
+       "value": 3
+      },
+      {
+       "cmd": "add_num",
+       "name": "score",
+       "value": 0
+      },
+      {
+       "cmd": "omiai_char",
+       "key": "haruto_awkward"
+      },
+      {
+       "cmd": "omiai_react",
+       "delta": -1
+      },
+      {
+       "cmd": "text",
+       "text": "……（つまらなかったかな…）",
+       "name": "はると"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "cmd": "omiai_char",
+   "key": "haruto_normal"
+  },
+  {
+   "cmd": "text",
+   "text": "お仕事はお忙しいんですか？",
+   "name": "はると"
+  },
+  {
+   "cmd": "choice",
+   "choices": [
+    {
+     "text": "「忙しいので、結婚したら仕事は辞めたいと思ってます」",
+     "commands": [
+      {
+       "cmd": "set_num",
+       "name": "q5",
+       "value": 3
+      },
+      {
+       "cmd": "add_num",
+       "name": "score",
+       "value": 1
+      },
+      {
+       "cmd": "omiai_char",
+       "key": "haruto_surprised"
+      },
+      {
+       "cmd": "omiai_react",
+       "delta": 0
+      },
+      {
+       "cmd": "text",
+       "text": "えっ…あ、そうなんですね…（もう生活の話…？）",
+       "name": "はると"
+      }
+     ]
+    },
+    {
+     "text": "「月末は忙しいですけど、普段は定時で帰れてます。はるとさんは？」",
+     "commands": [
+      {
+       "cmd": "set_num",
+       "name": "q5",
+       "value": 1
+      },
+      {
+       "cmd": "add_num",
+       "name": "score",
+       "value": 2
+      },
+      {
+       "cmd": "omiai_char",
+       "key": "haruto_smile"
+      },
+      {
+       "cmd": "omiai_react",
+       "delta": 1
+      },
+      {
+       "cmd": "text",
+       "text": "僕も同じくらいです。平日はジムに寄って帰ったりしてて…",
+       "name": "はると"
+      }
+     ]
+    },
+    {
+     "text": "「もう毎日残業で最悪なんです。職場の先輩がほんとに…」",
+     "commands": [
+      {
+       "cmd": "set_num",
+       "name": "q5",
+       "value": 2
+      },
+      {
+       "cmd": "add_num",
+       "name": "score",
+       "value": 0
+      },
+      {
+       "cmd": "omiai_char",
+       "key": "haruto_awkward"
+      },
+      {
+       "cmd": "omiai_react",
+       "delta": -1
+      },
+      {
+       "cmd": "text",
+       "text": "た、大変ですね…（愚痴が多い人なのかな…）",
+       "name": "はると"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "cmd": "omiai_char",
+   "key": "haruto_normal"
+  },
+  {
+   "cmd": "text",
+   "text": "今度はあなたから質問してみよう。"
+  },
+  {
+   "cmd": "choice",
+   "choices": [
+    {
+     "text": "「ちなみに、年収ってどれくらいなんですか？」",
+     "commands": [
+      {
+       "cmd": "set_num",
+       "name": "q6",
+       "value": 2
+      },
+      {
+       "cmd": "add_num",
+       "name": "score",
+       "value": 0
+      },
+      {
+       "cmd": "omiai_char",
+       "key": "haruto_awkward"
+      },
+      {
+       "cmd": "omiai_react",
+       "delta": -1
+      },
+      {
+       "cmd": "text",
+       "text": "……えっと、プロフィールに書いてあるとおり、です…。",
+       "name": "はると"
+      }
+     ]
+    },
+    {
+     "text": "「結婚したら、ご両親と同居の予定はありますか？」",
+     "commands": [
+      {
+       "cmd": "set_num",
+       "name": "q6",
+       "value": 3
+      },
+      {
+       "cmd": "add_num",
+       "name": "score",
+       "value": 1
+      },
+      {
+       "cmd": "omiai_char",
+       "key": "haruto_surprised"
+      },
+      {
+       "cmd": "omiai_react",
+       "delta": 0
+      },
+      {
+       "cmd": "text",
+       "text": "えっ…いや、まだそこまでは…。",
+       "name": "はると"
+      }
+     ]
+    },
+    {
+     "text": "「休みの日に、行ってみたい場所ってありますか？」",
+     "commands": [
+      {
+       "cmd": "set_num",
+       "name": "q6",
+       "value": 1
+      },
+      {
+       "cmd": "add_num",
+       "name": "score",
+       "value": 2
+      },
+      {
+       "cmd": "omiai_char",
+       "key": "haruto_smile"
+      },
+      {
+       "cmd": "omiai_react",
+       "delta": 1
+      },
+      {
+       "cmd": "text",
+       "text": "北海道で、もっと大きなキャンプ場に行ってみたいんです！",
+       "name": "はると"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "cmd": "omiai_char",
+   "key": "haruto_normal"
+  },
+  {
+   "cmd": "text",
+   "text": "この前、キャンプでテントを忘れて、車で寝たんですよ（笑）",
+   "name": "はると"
+  },
+  {
+   "cmd": "choice",
+   "choices": [
+    {
+     "text": "「え、それはちょっと計画性がないですね…」",
+     "commands": [
+      {
+       "cmd": "set_num",
+       "name": "q7",
+       "value": 2
+      },
+      {
+       "cmd": "add_num",
+       "name": "score",
+       "value": 0
+      },
+      {
+       "cmd": "omiai_char",
+       "key": "haruto_awkward"
+      },
+      {
+       "cmd": "omiai_react",
+       "delta": -1
+      },
+      {
+       "cmd": "text",
+       "text": "あ…ですよね…（笑）",
+       "name": "はると"
+      }
+     ]
+    },
+    {
+     "text": "「えー！それでどうなったんですか？（笑）」",
+     "commands": [
+      {
+       "cmd": "set_num",
+       "name": "q7",
+       "value": 1
+      },
+      {
+       "cmd": "add_num",
+       "name": "score",
+       "value": 2
+      },
+      {
+       "cmd": "omiai_char",
+       "key": "haruto_smile"
+      },
+      {
+       "cmd": "omiai_react",
+       "delta": 1
+      },
+      {
+       "cmd": "text",
+       "text": "朝起きたら首がバキバキで（笑）でも朝焼けがきれいで…",
+       "name": "はると"
+      }
+     ]
+    },
+    {
+     "text": "「へえ、そうなんですね」",
+     "commands": [
+      {
+       "cmd": "set_num",
+       "name": "q7",
+       "value": 3
+      },
+      {
+       "cmd": "add_num",
+       "name": "score",
+       "value": 1
+      },
+      {
+       "cmd": "omiai_char",
+       "key": "haruto_normal"
+      },
+      {
+       "cmd": "omiai_react",
+       "delta": 0
+      },
+      {
+       "cmd": "text",
+       "text": "……はい（笑）",
+       "name": "はると"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "cmd": "omiai_banner",
+   "text": "第三幕　締めくくり"
+  },
+  {
+   "cmd": "omiai_char",
+   "key": "haruto_normal"
+  },
+  {
+   "cmd": "text",
+   "text": "楽しく話して、気づけば1時間がたっていた。"
+  },
+  {
+   "cmd": "choice",
+   "choices": [
+    {
+     "text": "盛り上がっているので、そのまま2時間話し続ける",
+     "commands": [
+      {
+       "cmd": "set_num",
+       "name": "q8",
+       "value": 2
+      },
+      {
+       "cmd": "add_num",
+       "name": "score",
+       "value": 0
+      },
+      {
+       "cmd": "omiai_char",
+       "key": "haruto_awkward"
+      },
+      {
+       "cmd": "omiai_react",
+       "delta": -1
+      },
+      {
+       "cmd": "text",
+       "text": "（楽しいけど、そろそろ時間かな…）",
+       "name": "はると"
+      }
+     ]
+    },
+    {
+     "text": "時間を過ぎても、相手が切り出すまで待つ",
+     "commands": [
+      {
+       "cmd": "set_num",
+       "name": "q8",
+       "value": 3
+      },
+      {
+       "cmd": "add_num",
+       "name": "score",
+       "value": 1
+      },
+      {
+       "cmd": "omiai_char",
+       "key": "haruto_normal"
+      },
+      {
+       "cmd": "omiai_react",
+       "delta": 0
+      },
+      {
+       "cmd": "text",
+       "text": "あ…そろそろ、お時間ですかね。",
+       "name": "はると"
+      }
+     ]
+    },
+    {
+     "text": "「楽しくて、あっという間でした。そろそろお時間ですね」",
+     "commands": [
+      {
+       "cmd": "set_num",
+       "name": "q8",
+       "value": 1
+      },
+      {
+       "cmd": "add_num",
+       "name": "score",
+       "value": 2
+      },
+      {
+       "cmd": "omiai_char",
+       "key": "haruto_smile"
+      },
+      {
+       "cmd": "omiai_react",
+       "delta": 1
+      },
+      {
+       "cmd": "text",
+       "text": "本当ですね、あっという間でした！",
+       "name": "はると"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "cmd": "omiai_char",
+   "key": "haruto_normal"
+  },
+  {
+   "cmd": "text",
+   "text": "お会計。はるとさんが、さっと伝票を手に取った。"
+  },
+  {
+   "cmd": "choice",
+   "choices": [
+    {
+     "text": "笑顔で「ごちそうさまです。ありがとうございます」とお礼を言う",
+     "commands": [
+      {
+       "cmd": "set_num",
+       "name": "q9",
+       "value": 1
+      },
+      {
+       "cmd": "add_num",
+       "name": "score",
+       "value": 2
+      },
+      {
+       "cmd": "omiai_char",
+       "key": "haruto_smile"
+      },
+      {
+       "cmd": "omiai_react",
+       "delta": 1
+      },
+      {
+       "cmd": "text",
+       "text": "いえいえ、今日はありがとうございました。",
+       "name": "はると"
+      }
+     ]
+    },
+    {
+     "text": "「いえいえ、私も出します！」と財布を出してゆずらない",
+     "commands": [
+      {
+       "cmd": "set_num",
+       "name": "q9",
+       "value": 3
+      },
+      {
+       "cmd": "add_num",
+       "name": "score",
+       "value": 1
+      },
+      {
+       "cmd": "omiai_char",
+       "key": "haruto_surprised"
+      },
+      {
+       "cmd": "omiai_react",
+       "delta": 0
+      },
+      {
+       "cmd": "text",
+       "text": "あ、いえ、ここは僕が…（どうしよう…）",
+       "name": "はると"
+      }
+     ]
+    },
+    {
+     "text": "特に何も言わず、払い終わるのを待つ",
+     "commands": [
+      {
+       "cmd": "set_num",
+       "name": "q9",
+       "value": 2
+      },
+      {
+       "cmd": "add_num",
+       "name": "score",
+       "value": 0
+      },
+      {
+       "cmd": "omiai_char",
+       "key": "haruto_awkward"
+      },
+      {
+       "cmd": "omiai_react",
+       "delta": -1
+      },
+      {
+       "cmd": "text",
+       "text": "……（当たり前、って感じなのかな…）",
+       "name": "はると"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "cmd": "omiai_char",
+   "key": "haruto_normal"
+  },
+  {
+   "cmd": "text",
+   "text": "ラウンジの出口。いよいよお別れの時間。"
+  },
+  {
+   "cmd": "choice",
+   "choices": [
+    {
+     "text": "「LINE、交換しませんか？」",
+     "commands": [
+      {
+       "cmd": "set_num",
+       "name": "q10",
+       "value": 2
+      },
+      {
+       "cmd": "add_num",
+       "name": "score",
+       "value": 0
+      },
+      {
+       "cmd": "omiai_char",
+       "key": "haruto_surprised"
+      },
+      {
+       "cmd": "omiai_react",
+       "delta": -1
+      },
+      {
+       "cmd": "text",
+       "text": "あ…それは、相談所を通して…ですよね…？",
+       "name": "はると"
+      }
+     ]
+    },
+    {
+     "text": "「今日はありがとうございました。とても楽しかったです」と笑顔で一礼",
+     "commands": [
+      {
+       "cmd": "set_num",
+       "name": "q10",
+       "value": 1
+      },
+      {
+       "cmd": "add_num",
+       "name": "score",
+       "value": 2
+      },
+      {
+       "cmd": "omiai_char",
+       "key": "haruto_smile"
+      },
+      {
+       "cmd": "omiai_react",
+       "delta": 1
+      },
+      {
+       "cmd": "text",
+       "text": "こちらこそ、楽しかったです！ありがとうございました。",
+       "name": "はると"
+      }
+     ]
+    },
+    {
+     "text": "軽く会釈して、そのまま帰る",
+     "commands": [
+      {
+       "cmd": "set_num",
+       "name": "q10",
+       "value": 3
+      },
+      {
+       "cmd": "add_num",
+       "name": "score",
+       "value": 1
+      },
+      {
+       "cmd": "omiai_char",
+       "key": "haruto_normal"
+      },
+      {
+       "cmd": "omiai_react",
+       "delta": 0
+      },
+      {
+       "cmd": "text",
+       "text": "（楽しんでもらえたのかな…）",
+       "name": "はると"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "cmd": "omiai_char",
+   "key": null
+  },
+  {
+   "cmd": "omiai_hud",
+   "show": false
+  },
+  {
+   "cmd": "text",
+   "text": "――こうして、1時間のお見合いが終わった。"
+  },
+  {
+   "cmd": "omiai_char",
+   "key": "fuku_normal"
+  },
+  {
+   "cmd": "text",
+   "text": "おつかれさまでした。さて、はるとさんのお返事は……。",
+   "name": "フク先生"
+  },
+  {
+   "cmd": "omiai_banner",
+   "text": "お返事は……",
+   "ms": 1800
+  },
+  {
+   "cmd": "if_num",
+   "name": "score",
+   "op": "gte",
+   "value": 13,
+   "goto": "omiai_kousai_f"
+  },
+  {
+   "cmd": "goto",
+   "label": "ed_omiokuri_f"
+  }
+ ],
+ "omiai_kousai_f": [
+  {
+   "cmd": "omiai_char",
+   "key": "fuku_happy"
+  },
+  {
+   "cmd": "se",
+   "src": "assets/audio/se/se_ding.wav"
+  },
+  {
+   "cmd": "flash",
+   "color": "#fff2c0"
+  },
+  {
+   "cmd": "omiai_banner",
+   "text": "交際成立！",
+   "ms": 1600
+  },
+  {
+   "cmd": "text",
+   "text": "おめでとうございます！はるとさんからも「交際希望」のお返事です。",
+   "name": "フク先生"
+  },
+  {
+   "cmd": "text",
+   "text": "相談所では、交際が成立して初めて連絡先を交換できます。",
+   "name": "フク先生"
+  },
+  {
+   "cmd": "text",
+   "text": "さあ、最初のLINE。なんて送りますか？",
+   "name": "フク先生"
+  },
+  {
+   "cmd": "omiai_char",
+   "key": null
+  },
+  {
+   "cmd": "choice",
+   "choices": [
+    {
+     "text": "「よろしくお願いします。」",
+     "commands": [
+      {
+       "cmd": "set_num",
+       "name": "q11",
+       "value": 2
+      },
+      {
+       "cmd": "add_num",
+       "name": "score",
+       "value": 1
+      },
+      {
+       "cmd": "phone_panel",
+       "op": "open",
+       "id": "first_line_f_2",
+       "pos": "center-right",
+       "show": 2
+      },
+      {
+       "cmd": "text",
+       "text": "送信した。……返事、来るかな。"
+      },
+      {
+       "cmd": "phone_panel",
+       "op": "msg",
+       "count": 1
+      },
+      {
+       "cmd": "omiai_react",
+       "delta": 0
+      },
+      {
+       "cmd": "text",
+       "text": "はるとさんから返信が来た！"
+      },
+      {
+       "cmd": "phone_panel",
+       "op": "close"
+      }
+     ]
+    },
+    {
+     "text": "自己紹介と結婚観を20行の長文で送る",
+     "commands": [
+      {
+       "cmd": "set_num",
+       "name": "q11",
+       "value": 3
+      },
+      {
+       "cmd": "add_num",
+       "name": "score",
+       "value": 0
+      },
+      {
+       "cmd": "phone_panel",
+       "op": "open",
+       "id": "first_line_f_3",
+       "pos": "center-right",
+       "show": 2
+      },
+      {
+       "cmd": "text",
+       "text": "送信した。……返事、来るかな。"
+      },
+      {
+       "cmd": "phone_panel",
+       "op": "msg",
+       "count": 1
+      },
+      {
+       "cmd": "omiai_react",
+       "delta": -1
+      },
+      {
+       "cmd": "text",
+       "text": "はるとさんから返信が来た！"
+      },
+      {
+       "cmd": "phone_panel",
+       "op": "close"
+      }
+     ]
+    },
+    {
+     "text": "「今日はありがとうございました！星の話、楽しかったです。私もいつか、星を見に行ってみたいです😊」",
+     "commands": [
+      {
+       "cmd": "set_num",
+       "name": "q11",
+       "value": 1
+      },
+      {
+       "cmd": "add_num",
+       "name": "score",
+       "value": 2
+      },
+      {
+       "cmd": "phone_panel",
+       "op": "open",
+       "id": "first_line_f_1",
+       "pos": "center-right",
+       "show": 2
+      },
+      {
+       "cmd": "text",
+       "text": "送信した。……返事、来るかな。"
+      },
+      {
+       "cmd": "phone_panel",
+       "op": "msg",
+       "count": 1
+      },
+      {
+       "cmd": "omiai_react",
+       "delta": 1
+      },
+      {
+       "cmd": "text",
+       "text": "はるとさんから返信が来た！"
+      },
+      {
+       "cmd": "phone_panel",
+       "op": "close"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "cmd": "omiai_char",
+   "key": "fuku_normal"
+  },
+  {
+   "cmd": "if_num",
+   "name": "score",
+   "op": "gte",
+   "value": 19,
+   "goto": "ed_seikon_f"
+  },
+  {
+   "cmd": "goto",
+   "label": "ed_kousai_f"
+  }
+ ],
+ "ed_seikon_f": [
+  {
+   "cmd": "omiai_char",
+   "key": "fuku_happy"
+  },
+  {
+   "cmd": "text",
+   "text": "――そして3か月後。"
+  },
+  {
+   "cmd": "omiai_char",
+   "key": "haruto_smile"
+  },
+  {
+   "cmd": "text",
+   "text": "○○さんといると、肩の力が抜けるんです。これからも、そばにいてください。",
+   "name": "はると"
+  },
+  {
+   "cmd": "omiai_banner",
+   "text": "END「成婚まっしぐら」",
+   "ms": 2200
+  },
+  {
+   "cmd": "record_ending",
+   "id": "ed_seikon"
+  },
+  {
+   "cmd": "goto",
+   "label": "omiai_result"
+  }
+ ],
+ "ed_kousai_f": [
+  {
+   "cmd": "text",
+   "text": "交際はスタートしました。でも、まだ「ふつう」の印象かもしれません。",
+   "name": "フク先生"
+  },
+  {
+   "cmd": "text",
+   "text": "仮交際では、ほかの人とも並行してお会いしているのがふつうです。ここからが本番ですよ。",
+   "name": "フク先生"
+  },
+  {
+   "cmd": "omiai_banner",
+   "text": "END「交際スタート」",
+   "ms": 2200
+  },
+  {
+   "cmd": "record_ending",
+   "id": "ed_kousai"
+  },
+  {
+   "cmd": "goto",
+   "label": "omiai_result"
+  }
+ ],
+ "ed_omiokuri_f": [
+  {
+   "cmd": "omiai_char",
+   "key": "fuku_ng"
+  },
+  {
+   "cmd": "se",
+   "src": "assets/audio/se/se_heart_down.wav"
+  },
+  {
+   "cmd": "text",
+   "text": "……残念。今回は「お見送り」でした。",
+   "name": "フク先生"
+  },
+  {
+   "cmd": "text",
+   "text": "でも大丈夫。どこが良くて、どこで損をしたのか、1問ずつ見直せば必ず上手くなります。",
+   "name": "フク先生"
+  },
+  {
+   "cmd": "omiai_banner",
+   "text": "END「お見送り」",
+   "ms": 2200
+  },
+  {
+   "cmd": "record_ending",
+   "id": "ed_omiokuri"
+  },
+  {
+   "cmd": "goto",
+   "label": "omiai_result"
+  }
+ ],
+ "omiai_result": [
+  {
+   "cmd": "omiai_char",
+   "key": null
+  },
+  {
+   "cmd": "omiai_result"
+  },
+  {
+   "cmd": "title_screen"
+  }
+ ],
+ "how_to_play": [
+  {
+   "cmd": "bg",
+   "src": "assets/bg/bg_lounge.jpg"
+  },
+  {
+   "cmd": "omiai_char",
+   "key": "fuku_talk"
+  },
+  {
+   "cmd": "text",
+   "text": "遊び方はかんたん。はじめに性別を選ぶと、お見合いのお相手が決まります。",
+   "name": "フク先生"
+  },
+  {
+   "cmd": "text",
+   "text": "お相手の言葉に、3つの中から返し方を選ぶだけ。良い返しだと、お相手の好感度（{ht}）が上がります。お見合いは全10問。",
+   "name": "フク先生"
+  },
+  {
+   "cmd": "text",
+   "text": "交際が成立したら、最初のLINEにも挑戦。最後に「お見合い力」を100点満点で採点します。",
+   "name": "フク先生"
+  },
+  {
+   "cmd": "title_screen"
+  }
+ ]
+}
